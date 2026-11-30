@@ -890,6 +890,7 @@
 				>
 			</File>
 		</Filter>
+		<File RelativePath=".\TrackBarTests.h" />
 	</Files>
 	<Globals>
 	</Globals>

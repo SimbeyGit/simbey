@@ -424,6 +424,7 @@ Cleanup:
 #include "ListColumnsTests.h"
 #include "ImageButtonTests.h"
 #include "ProgressBarTests.h"
+#include "TrackBarTests.h"
 #include "DateTimePickerTests.h"
 #include "CalendarTests.h"
 #include "PasswordTests.h"
@@ -561,6 +562,17 @@ int wmain(int argc, WCHAR** argv)
 		if(SUCCEEDED(RStrFormatW(&summary,L"StatusBar: %u assertions; result 0x%.8x\r\n",g_checks,hr)))
 		{
 			Log(summary.c_wstr());
+		}
+		CoUninitialize();
+		return FAILED(hr) ? 1 : 0;
+	}
+	if(argc > 1 && !lstrcmpW(argv[1],L"--trackbar-only"))
+	{
+		hr = DesignerTrackBars();
+		CRString trackSummary;
+		if(SUCCEEDED(RStrFormatW(&trackSummary,L"TrackBar designer: %u assertions; result 0x%.8x\r\n",g_checks,hr)))
+		{
+			Log(trackSummary.c_wstr());
 		}
 		CoUninitialize();
 		return FAILED(hr) ? 1 : 0;
@@ -811,6 +823,10 @@ int wmain(int argc, WCHAR** argv)
 		{
 			Log(L"ProgressBar designer... ");
 			hr = DesignerProgressBars();
+			if(SUCCEEDED(hr))
+			{
+				hr = DesignerTrackBars();
+			}
 		}
 		if(!pngOnly && !componentsOnly && !tabsOnly && !keyboardOnly && !paletteOnly && SUCCEEDED(hr)) { Log(L"Design-time control packages... "); hr=DesignTimePackages(); if(SUCCEEDED(hr)) Log(L"passed\r\n"); }
 	}

@@ -815,21 +815,36 @@ LRESULT CContainer::Message(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp, BOOL cont
 		}
 		break;
 	case WM_COMMAND:
+	case WM_HSCROLL:
+	case WM_VSCROLL:
 	case WM_CTLCOLORBTN: case WM_CTLCOLOREDIT: case WM_CTLCOLORSTATIC: case WM_CTLCOLORLISTBOX:
 		if(lp)
 		{
 			for(sysint n = 0; n < m_children.Length(); n++)
 			{
 				TStackRef<IQuadooControl> child(m_children[n].control);
-				TStackRef<IQuadooWinControl> window; HWND childWindow;
-				if(FAILED(child->QueryInterface(__uuidof(IQuadooWinControl),reinterpret_cast<PVOID*>(&window))) || FAILED(window->GetHandle(&childWindow)) || childWindow != reinterpret_cast<HWND>(lp)) continue;
-				TStackRef<IQuadooMessageHandler> handler;
-				if(SUCCEEDED(child->QueryInterface(__uuidof(IQuadooMessageHandler),reinterpret_cast<PVOID*>(&handler)))) ReportCallback(handler->HandleMessage(childWindow,msg,wp,lp,handled,&result),L"Native message");
-				if(!*handled && msg != WM_COMMAND)
+				TStackRef<IQuadooWinControl> window;
+				HWND childWindow;
+				if(FAILED(child->QueryInterface(__uuidof(IQuadooWinControl),reinterpret_cast<PVOID*>(&window))) ||
+					FAILED(window->GetHandle(&childWindow)) || childWindow != reinterpret_cast<HWND>(lp))
 				{
-					HDC dc = reinterpret_cast<HDC>(wp); COLORREF back = ResolveQuadooColor(LayoutInt(child,L"BackColor",static_cast<INT>(0x80000000 | COLOR_BTNFACE)));
-					SetTextColor(dc,ResolveQuadooColor(LayoutInt(child,L"ForeColor",static_cast<INT>(0x80000000 | COLOR_WINDOWTEXT)))); SetBkColor(dc,back); SetDCBrushColor(dc,back);
-					result = reinterpret_cast<LRESULT>(GetStockObject(DC_BRUSH)); *handled = TRUE;
+					continue;
+				}
+				TStackRef<IQuadooMessageHandler> handler;
+				if(SUCCEEDED(child->QueryInterface(__uuidof(IQuadooMessageHandler),reinterpret_cast<PVOID*>(&handler))))
+				{
+					ReportCallback(handler->HandleMessage(childWindow,msg,wp,lp,handled,&result),L"Native message");
+				}
+				if(!*handled && (msg == WM_CTLCOLORBTN || msg == WM_CTLCOLOREDIT ||
+					msg == WM_CTLCOLORSTATIC || msg == WM_CTLCOLORLISTBOX))
+				{
+					HDC dc = reinterpret_cast<HDC>(wp);
+					COLORREF back = ResolveQuadooColor(LayoutInt(child,L"BackColor",static_cast<INT>(0x80000000 | COLOR_BTNFACE)));
+					SetTextColor(dc,ResolveQuadooColor(LayoutInt(child,L"ForeColor",static_cast<INT>(0x80000000 | COLOR_WINDOWTEXT))));
+					SetBkColor(dc,back);
+					SetDCBrushColor(dc,back);
+					result = reinterpret_cast<LRESULT>(GetStockObject(DC_BRUSH));
+					*handled = TRUE;
 				}
 				break;
 			}

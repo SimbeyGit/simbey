@@ -67,7 +67,7 @@ static HRESULT PaletteFactoryIcons()
 	Check(registry->QueryInterface(__uuidof(IQuadooFactoryCatalog),reinterpret_cast<PVOID*>(&catalog)));
 	Check(registry->QueryInterface(__uuidof(IQuadooComponentRegistry),reinterpret_cast<PVOID*>(&components)));
 	Check(catalog->GetFactoryCount(&count));
-	REQUIRE(count == 25);
+	REQUIRE(count == 26);
 	for(UINT n = 0; n < count; n++)
 	{
 		TStackRef<IQuadooControlFactory> factory;
@@ -120,7 +120,7 @@ static HRESULT PaletteViews()
 	Check(CreateEditor(host,&editor));
 	tools = GetDlgItem(editor->Window(),102); tray = editor->TrayWindow();
 	GetClassNameW(tools,name,ARRAYSIZE(name));
-	REQUIRE(!lstrcmpW(name,WC_LISTVIEWW) && ListView_GetItemCount(tools) == 31);
+	REQUIRE(!lstrcmpW(name,WC_LISTVIEWW) && ListView_GetItemCount(tools) == 32);
 	REQUIRE(FindTool(tools,L"ImageButton") > 0 && PaletteRowImage(tools,FindTool(tools,L"ImageButton")) >= 4);
 	REQUIRE(FindTool(tools,L"Form") < 0 && FindTool(tools,L"Frame") < 0 && FindTool(tools,L"--- Visual Controls ---") < 0 && FindTool(tools,L"--- Nonvisual Components ---") < 0);
 	ListView_GetItemText(tools,0,0,name,ARRAYSIZE(name));
@@ -132,7 +132,7 @@ static HRESULT PaletteViews()
 	images = ListView_GetImageList(tools,LVSIL_SMALL);
 	REQUIRE(images && images == ListView_GetImageList(tray,LVSIL_SMALL));
 	REQUIRE(ImageList_GetIconSize(images,&cx,&cy) && cx == 20 && cy == 20);
-	REQUIRE(ImageList_GetImageCount(images) == 34);
+	REQUIRE(ImageList_GetImageCount(images) == 35);
 	Check(editor->NewDocument(TRUE));
 	// Native keyboard selection must insert only once despite resetting Pointer.
 	SetFocus(tools);
@@ -156,7 +156,7 @@ static HRESULT PaletteViews()
 	}
 	REQUIRE(!IsEqualGUID(first,second) && ListView_GetItemCount(tray) == 2 && ListView_GetNextItem(tools,-1,LVNI_SELECTED) == 0);
 	firstImage = PaletteRowImage(tools,FindTool(tools,L"Timer"));
-	REQUIRE(firstImage >= 4 && PaletteRowImage(tray,0) == firstImage && PaletteRowImage(tray,1) == firstImage && ImageList_GetImageCount(images) == 34);
+	REQUIRE(firstImage >= 4 && PaletteRowImage(tray,0) == firstImage && PaletteRowImage(tray,1) == firstImage && ImageList_GetImageCount(images) == 35);
 	ListView_SetItemState(tray,0,LVIS_SELECTED | LVIS_FOCUSED,LVIS_SELECTED | LVIS_FOCUSED);
 	Check(editor->GetSelectedID(&selected));
 	REQUIRE(IsEqualGUID(first,selected));
@@ -173,7 +173,7 @@ static HRESULT PaletteViews()
 	for(UINT pass = 0; pass < 8; pass++)
 	{
 		Check(editor->SelectID(pass & 1 ? first : second));
-		REQUIRE(ImageList_GetImageCount(images) == 34);
+		REQUIRE(ImageList_GetImageCount(images) == 35);
 	}
 	editor->SetZoom(150);
 	REQUIRE(ListView_GetImageList(tools,LVSIL_SMALL) == images);
@@ -206,7 +206,7 @@ static HRESULT PaletteViews()
 	Check(CreateEditor(host,&editor,registry));
 	Check(editor->NewDocument(TRUE));
 	tools = GetDlgItem(editor->Window(),102); tray = editor->TrayWindow();
-	REQUIRE(ListView_GetItemCount(tools) == 33 && PaletteRowImage(tools,FindTool(tools,L"ExternalMeter")) >= 4);
+	REQUIRE(ListView_GetItemCount(tools) == 34 && PaletteRowImage(tools,FindTool(tools,L"ExternalMeter")) >= 4);
 	Check(PickTool(editor,L"ExternalService"));
 	REQUIRE(ListView_GetItemCount(tray) == 1 && PaletteRowImage(tray,0) == PaletteRowImage(tools,FindTool(tools,L"ExternalService")));
 	Check(TestComponents(editor->Document().Root(),&collection));
@@ -239,7 +239,7 @@ static HRESULT PaletteViews()
 	REQUIRE(PaletteRowImage(tools,FindTool(tools,L"ExternalMeter")) >= 4 && PaletteRowImage(tray,0) >= 4);
 	// One list-view window can disappear without destroying the other's images.
 	images = ListView_GetImageList(tray,LVSIL_SMALL);
-	REQUIRE(DestroyWindow(tools) && ImageList_GetImageCount(images) == 36);
+	REQUIRE(DestroyWindow(tools) && ImageList_GetImageCount(images) == 37);
 	Check(editor->SelectID(selected));
 	Check(editor->Delete());
 	REQUIRE(!ListView_GetItemCount(tray));

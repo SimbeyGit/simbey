@@ -613,6 +613,7 @@ Cleanup:
 #include "ListColumnDPITests.h"
 #include "ImageButtonTests.h"
 #include "ProgressBarTests.h"
+#include "TrackBarTests.h"
 #include "DateTimePickerTests.h"
 #include "CalendarTests.h"
 #include "PasswordTests.h"
@@ -688,6 +689,20 @@ int wmain(int argc, WCHAR** argv)
 		hr = StatusBarNativeTests();
 		CRString summary;
 		if(SUCCEEDED(RStrFormatW(&summary,L"StatusBar: %u assertions; result 0x%.8x\r\n",g_checks,hr)))
+		{
+			Log(summary.c_wstr());
+		}
+		CoUninitialize();
+		return FAILED(hr) ? 1 : 0;
+	}
+	if(argc > 1 && !lstrcmpW(argv[1],L"--trackbar-only"))
+	{
+	#ifdef _DEBUG
+		_SetAssertCallback(AssertTrace);
+	#endif
+		hr = TrackBarNativeTests();
+		CRString summary;
+		if(SUCCEEDED(RStrFormatW(&summary,L"TrackBar: %u assertions; result 0x%.8x\r\n",g_checks,hr)))
 		{
 			Log(summary.c_wstr());
 		}
@@ -880,6 +895,7 @@ int wmain(int argc, WCHAR** argv)
 				{L"Canvas drawing, measurement, paint, PNG and lifetime",CanvasNativeTests},
 					{L"StatusBar panels, docking, icons, DPI and lifetime",StatusBarNativeTests},
 				{L"ProgressBar native range, steps, DPI, persistence and lifetime",ProgressBarNativeTests},
+				{L"TrackBar ranges, scrolling notifications, events, DPI and persistence",TrackBarNativeTests},
 				{L"DateTimePicker values, events, native styles, DPI and lifetime",DateTimePickerNativeTests},
 				{L"Calendar selection, native styles, DPI and persistence",NativeCalendars},
 				{L"TextBox Password property, native masking and persistence",TextBoxPasswords},

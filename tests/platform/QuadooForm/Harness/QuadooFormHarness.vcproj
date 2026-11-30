@@ -516,6 +516,8 @@
 			RelativePath=".\StatusBarTests.h"
 			>
 		</File>
+		<File RelativePath=".\TrackBarTests.h" />
+		<File RelativePath=".\ScrollMessageProbe.h" />
 	</Files>
 	<Globals>
 	</Globals>

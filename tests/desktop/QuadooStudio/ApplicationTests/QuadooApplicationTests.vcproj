@@ -873,6 +873,7 @@
 				>
 			</File>
 		</Filter>
+		<File RelativePath=".\ComponentAdapterTests.h" />
 	</Files>
 	<Globals>
 	</Globals>

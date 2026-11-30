@@ -523,6 +523,7 @@
 			RelativePath=".\StatusBarTests.h"
 			>
 		</File>
+		<File RelativePath=".\TrackBarTests.h" />
 	</Files>
 	<Globals>
 	</Globals>

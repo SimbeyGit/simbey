@@ -1,6 +1,7 @@
 #include "Runtime.h"
 #include "ImageButton.h"
 #include "ProgressBar.h"
+#include "TrackBar.h"
 #include "StatusBar.h"
 #include "Canvas.h"
 #include "DateTimePicker.h"
@@ -203,6 +204,7 @@ namespace QF
 			Check(RegisterListViewFactory(this));
 			Check(RegisterImageButtonFactory(this));
 			Check(RegisterProgressBarFactory(this));
+			Check(RegisterTrackBarFactory(this));
 			Check(RegisterStatusBarFactory(this));
 			Check(RegisterCanvasFactory(this));
 			Check(RegisterDateTimePickerFactory(this));

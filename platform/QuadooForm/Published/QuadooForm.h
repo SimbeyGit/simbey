@@ -403,6 +403,9 @@ interface __declspec(uuid("D25A0D6A-34B4-48EA-AB90-3C8AB72A0015")) IQuadooEvents
 // that registered child's handler, passing the child HWND as hwnd. Honor the
 // returned handled/result values. ODT_MENU drawing remains the container's own
 // responsibility. No private runtime class is required on either side.
+// Child WM_HSCROLL/WM_VSCROLL messages are likewise forwarded by their lParam
+// HWND through IQuadooWinControl::GetHandle. A zero lParam belongs to the
+// container's own scroll bars. No window-class or concrete-type check is used.
 interface __declspec(uuid("D25A0D6A-34B4-48EA-AB90-3C8AB72A0016")) IQuadooMessageHandler : IUnknown
 {
     STDMETHOD(HandleMessage)(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam,

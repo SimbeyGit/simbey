@@ -199,6 +199,7 @@ Cleanup:
 #include "SpriteTests.h"
 #include "SoundTests.h"
 #include "DateTimePickerTests.h"
+#include "ComponentAdapterTests.h"
 
 static HRESULT TestRuntime(HINSTANCE module, PCWSTR scriptPath, UINT scenario = 0, BOOL treeOnly = FALSE, BOOL canvasOnly = FALSE)
 {
@@ -835,7 +836,15 @@ INT wmain(INT count, WCHAR** arguments)
 	DPI::Initialize();
 	InitCommonControlsEx(&controls);
 	OleInitialize(NULL);
-	if(count == 2 && !lstrcmpW(arguments[1],L"--datetime-picker-only"))
+	if(count == 2 && !lstrcmpW(arguments[1],L"--status-panels-only"))
+	{
+		hr = StatusPanelsAdapterTests();
+	}
+	else if(count == 2 && !lstrcmpW(arguments[1],L"--trackbar-only"))
+	{
+		hr = TrackBarScriptTests();
+	}
+	else if(count == 2 && !lstrcmpW(arguments[1],L"--datetime-picker-only"))
 	{
 		hr = DateTimePickerScriptTests();
 	}

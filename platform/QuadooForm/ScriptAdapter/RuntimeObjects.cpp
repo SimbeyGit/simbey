@@ -404,7 +404,6 @@ STDMETHODIMP CComponentObject::GetIndexedProperty(IQuadooVM* vm, RSTRING name, Q
 {
 	HRESULT hr;
 	QuadooVM::QVARIANT collection = {QuadooVM::Null};
-	TStackRef<IQuadooListView> view;
 	CheckIf(!index || !result,E_POINTER);
 	result->eType = QuadooVM::Null;
 	Check(Alive());
@@ -418,11 +417,6 @@ STDMETHODIMP CComponentObject::GetIndexedProperty(IQuadooVM* vm, RSTRING name, Q
 		PCWSTR pcwzProperty = RStrToWide(name);
 		CheckIf(NULL == pcwzProperty, DISP_E_MEMBERNOTFOUND);
 
-		if(0 != TStrCmpAssert(pcwzProperty, L"Panels"))
-		{
-			Check(m_component->QueryInterface(&view));
-			CheckIf(TStrCmpAssert(pcwzProperty, L"Items") && TStrCmpAssert(pcwzProperty, L"Columns"), DISP_E_MEMBERNOTFOUND);
-		}
 		Check(GetProperty(vm,name,&collection));
 		CheckIf(collection.eType != QuadooVM::Object,DISP_E_TYPEMISMATCH);
 		Check(collection.pObject->GetIndexedProperty(vm,NULL,index,result));

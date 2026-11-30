@@ -687,6 +687,7 @@ Cleanup:
 #include "ListViewTests.h"
 #include "ImageButtonTests.h"
 #include "ProgressBarTests.h"
+#include "TrackBarTests.h"
 #include "DateTimePickerTests.h"
 #include "CalendarTests.h"
 #include "StatusBarTests.h"
@@ -728,6 +729,10 @@ int wmain(int count, WCHAR** arguments)
 	else if(count > 1 && !lstrcmpW(arguments[1],L"--progress-bar-only"))
 	{
 		Check(StudioProgressBars(folder));
+	}
+	else if(count > 1 && !lstrcmpW(arguments[1],L"--trackbar-only"))
+	{
+		Check(StudioTrackBars(folder));
 	}
 	else if(count > 1 && !lstrcmpW(arguments[1],L"--calendar-only"))
 	{
@@ -799,6 +804,7 @@ int wmain(int count, WCHAR** arguments)
 		Check(StudioCanvasExample(folder));
 		Check(StudioStatusBars(folder));
 		Check(StudioProgressBars(folder));
+		Check(StudioTrackBars(folder));
 		Check(StudioMenuIntegration(folder));
 		Check(StudioPackages(folder));
 		Check(SourceSynchronization(folder));
