@@ -18,7 +18,7 @@ if exist "%QF_SDK%\Include\MsHtml.h" (
 	set "LIB=%QF_SDK%\Lib%QF_LIB_ARCH%;%LIB%"
 )
 pushd "%QF_OUT%"
-set "QF_QVM=%QF_ROOT%\tests\platform\QuadooScript\TestSupport\QVM"
+set "QF_QVM=%QF_ROOT%\platform\QuadooScript\QVM"
 set "QF_FORMS=%QF_ROOT%\platform\QuadooForm\QuadooForm"
 cl /nologo /W3 /MD /Ox /Gy /D_CHECK_REPORT_ERROR /DQVM_AUTO_COM /DUNICODE /D_UNICODE /D_WIN32_WINNT=0x0601 /I"%QF_ROOT%\shared" /I"%QF_ROOT%\platform\JSON" /I"%QF_ROOT%\platform\SimbeyCore" /I"%QF_ROOT%\platform\SIF" /I"%QF_ROOT%\platform\QuadooScript" /I"%QF_ROOT%\platform\QuadooUI\QuadooUI" /I"%QF_QVM%" /I"%QF_FORMS%" "%~dp0Probe.cpp" "%QF_ROOT%\platform\QuadooUI\QuadooUI\DocObjHost.cpp" "%QF_ROOT%\shared\library\core\Assert.cpp" "%QF_ROOT%\shared\library\core\BaseUnknown.cpp" "%QF_ROOT%\shared\library\core\CoreDefs.cpp" "%QF_FORMS%\Events.cpp" /link /OUT:WebBrowserSpike.exe /OPT:REF /LIBPATH:"%QF_ROOT%\target\lib\release%QF_LIB_ARCH%" ole32.lib oleaut32.lib urlmon.lib uuid.lib user32.lib ws2_32.lib shlwapi.lib QuadooForm.lib QuadooVM.lib QuadooParser.lib JSON.lib SimbeyCore.lib QuadooApplicationHostTests.lib
 set "QF_STATUS=%ERRORLEVEL%"

@@ -813,15 +813,15 @@
 			Name="QVM"
 			>
 			<File
-				RelativePath="..\..\..\platform\QuadooScript\TestSupport\QVM\IQVMHost.h"
+				RelativePath="..\..\..\..\platform\QuadooScript\QVM\IQVMHost.h"
 				>
 			</File>
 			<File
-				RelativePath="..\..\..\platform\QuadooScript\TestSupport\QVM\QVMBaseHost.h"
+				RelativePath="..\..\..\..\platform\QuadooScript\QVM\QVMBaseHost.h"
 				>
 			</File>
 			<File
-				RelativePath="..\..\..\platform\QuadooScript\TestSupport\QVM\QVMModulesHost.h"
+				RelativePath="..\..\..\..\platform\QuadooScript\QVM\QVMModulesHost.h"
 				>
 			</File>
 		</Filter>
@@ -876,7 +876,7 @@
 		<File RelativePath=".\ComponentAdapterTests.h" />
 		<Filter Name="WebBrowser">
 			<File RelativePath="WebBrowserTests.h" />
-			<File RelativePath="..\..\..\platform\QuadooScript\TestSupport\QVM\QVMWrapperAPI.h" />
+			<File RelativePath="..\..\..\..\platform\QuadooScript\QVM\QVMWrapperAPI.h" />
 		</Filter>
 	</Files>
 	<Globals>

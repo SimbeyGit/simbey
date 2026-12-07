@@ -4,7 +4,7 @@
 #include "StatusObjects.h"
 #include "CanvasBindings.h"
 #include "..\QuadooForm\WebBrowserAutomation.h"
-#include "..\..\..\tests\platform\QuadooScript\TestSupport\QVM\QVMWrapperAPI.h"
+#include "..\..\QuadooScript\QVM\QVMWrapperAPI.h"
 #include "Published\SimbeyCore.h"
 #include "Library\Core\StringCore.h"
 

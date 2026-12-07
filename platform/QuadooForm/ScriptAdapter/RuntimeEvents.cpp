@@ -1,7 +1,7 @@
 #include "RuntimeObjects.h"
 #include "TreeObjects.h"
 #include "ListViewObjects.h"
-#include "..\..\..\tests\platform\QuadooScript\TestSupport\QVM\QVMWrapperAPI.h"
+#include "..\..\QuadooScript\QVM\QVMWrapperAPI.h"
 #include "Library\Core\StringCore.h"
 
 using namespace AQVM;

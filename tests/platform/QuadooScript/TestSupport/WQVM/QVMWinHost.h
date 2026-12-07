@@ -3,7 +3,7 @@
 #include "Library\Core\MemoryStream.h"
 #include "Published\JSON.h"
 #include "Published\QuadooParser.h"
-#include "..\QVM\QVMModulesHost.h"
+#include "..\..\..\..\..\platform\QuadooScript\QVM\QVMModulesHost.h"
 
 class CQVMMessagePump;
 

@@ -43,7 +43,7 @@ Use MSHTML’s ordinary security policy and default TLS validation for owned req
 
 Register a `CWinControl` leaf with the standard `TypeSpec`, factory, descriptors, typed events and 320×200 logical default size. Use a labeled placeholder in Design and Preview. Use QuadooForm’s child HWND, client bounds, DPI, docking, clipping and keyboard paths. Add the existing [20×20 icon](../Icons/WebBrowser.ico) through the normal palette resource provider.
 
-Publish an additive `IQuadooWebBrowser` capability for `Location` and `Print`. Keep MSHTML automation in a separate optional capability shared with the script adapter. Return owned dispatch references and use `QVMWrapDispatchObject` in the adapter for `Script`, `DOM` and typed `OnSubmit.Form`. A retained wrapper refers to its original page. QuadooForm.dll uses its native property/event infrastructure and has no QuadooScript dependency. [Dispatch wrapper](../../QuadooScript/QVM/QVMWrapperAPI.cpp) · [Script adapter](../ScriptAdapter/RuntimeObjects.cpp)
+Publish an additive `IQuadooWebBrowser` capability for `Location` and `Print`. Keep MSHTML automation in a separate optional capability shared with the script adapter. Return owned dispatch references and use `QVMWrapDispatchObject` in the adapter for `Script`, `DOM` and typed `OnSubmit.Form`. A retained wrapper refers to its original page. QuadooForm.dll uses its native property/event infrastructure and has no QuadooScript dependency. [Dispatch wrapper API](../../QuadooScript/QVM/QVMWrapperAPI.h) · [Script adapter](../ScriptAdapter/RuntimeObjects.cpp)
 
 ## Focused verification
 
