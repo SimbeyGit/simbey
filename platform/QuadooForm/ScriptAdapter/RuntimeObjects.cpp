@@ -3,6 +3,8 @@
 #include "ListViewObjects.h"
 #include "StatusObjects.h"
 #include "CanvasBindings.h"
+#include "..\QuadooForm\WebBrowserAutomation.h"
+#include "..\..\..\tests\platform\QuadooScript\TestSupport\QVM\QVMWrapperAPI.h"
 #include "Published\SimbeyCore.h"
 #include "Library\Core\StringCore.h"
 
@@ -391,6 +393,32 @@ STDMETHODIMP CComponentObject::GetProperty(IQuadooVM* pVM, RSTRING name, QuadooV
 			Check(Wrap(page,result));
 			goto Cleanup;
 		}
+		if(!lstrcmpW(pcwzName, L"Location") || !lstrcmpW(pcwzName, L"Script") || !lstrcmpW(pcwzName, L"DOM"))
+		{
+			TStackRef<IQuadooWebBrowser> browser;
+			if(SUCCEEDED(m_component->QueryInterface(&browser)))
+			{
+				if(!lstrcmpW(pcwzName, L"Location"))
+				{
+					Check(browser->GetLocation(&result->rstrVal));
+					result->eType = QuadooVM::String;
+					goto Cleanup;
+				}
+				TStackRef<IQuadooMSHTMLBrowser> automation;
+				TStackRef<IDispatch> dispatch;
+				hr = m_component->QueryInterface(&automation);
+				CheckIfIgnore(hr == E_NOINTERFACE, S_OK);
+				Check(hr);
+				Check(!lstrcmpW(pcwzName, L"Script") ? automation->GetScriptDispatch(&dispatch) :
+					automation->GetDOMDispatch(&dispatch));
+				if(dispatch)
+				{
+					Check(QVMWrapDispatchObject(dispatch, &result->pObject));
+					result->eType = QuadooVM::Object;
+				}
+				goto Cleanup;
+			}
+		}
 		Check(Property(m_component,name,&properties,&descriptor,&index));
 		Check(properties->GetValueJSON(index,&value));
 		Check(QVMConvertFromJSON(value,result));
@@ -524,6 +552,11 @@ STDMETHODIMP CComponentObject::SetProperty(IQuadooVM* vm, RSTRING name, QuadooVM
 		TStackRef<IQuadooObject> handler(m_srNativeHandler);
 		Check(handler->SetProperty(vm,name,value));
 		goto Cleanup;
+	}
+	if(!lstrcmpW(pcwzName, L"Location") || !lstrcmpW(pcwzName, L"Script") || !lstrcmpW(pcwzName, L"DOM"))
+	{
+		TStackRef<IQuadooWebBrowser> browser;
+		CheckIf(SUCCEEDED(m_component->QueryInterface(&browser)), E_ACCESSDENIED);
 	}
 	{
 		TStackRef<IQuadooListView> list;
@@ -677,6 +710,16 @@ STDMETHODIMP CComponentObject::Invoke (IQuadooVM* pVM, RSTRING method, QuadooVM:
 	}
 	else
 	{
+		if(!lstrcmpW(pcwzMethod, L"Print"))
+		{
+			TStackRef<IQuadooWebBrowser> browser;
+			if(SUCCEEDED(m_component->QueryInterface(&browser)))
+			{
+				CheckIf(parameters->cArgs, DISP_E_BADPARAMCOUNT);
+				Check(browser->Print());
+				goto Cleanup;
+			}
+		}
 		TStackRef<IQuadooCanvas> canvas;
 		HRESULT supported = m_component->QueryInterface(&canvas);
 		CheckIf(FAILED(supported) && supported != E_NOINTERFACE,supported);

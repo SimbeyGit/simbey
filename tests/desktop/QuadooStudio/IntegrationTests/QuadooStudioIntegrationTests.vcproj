@@ -891,6 +891,7 @@
 			</File>
 		</Filter>
 		<File RelativePath=".\TrackBarTests.h" />
+		<File RelativePath=".\GeneratedWebBrowserTests.h" />
 	</Files>
 	<Globals>
 	</Globals>

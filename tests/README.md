@@ -39,3 +39,17 @@ tests\RunOnTestDesktop.cmd tests\results\bin\Debug\x64\QuadooApplicationTests.ex
 ```
 
 The suite covers initialized, typed, array, and scoped static globals; missing/LF/CRLF final newlines; file and text compilation; debug metadata; and rejection of truncated or malformed source.
+
+WebBrowser sources and tests include the registered MSHTML control, navigation and event handling, and script/DOM Automation bindings. Build and run `QuadooApplicationTests.exe --webbrowser-only` for the focused script check. Native baseline, owned binding, interaction, control, and certificate fixtures are documented in [WebBrowserSpike/README.md](platform/QuadooForm/WebBrowserSpike/README.md); that folder also contains a Visual Studio 2008 solution for Win32 and x64 Release builds. The two QuadooUI OLE hosting helper files are included in the mirror, while the script wrapper implementation remains in the prebuilt host test library.
+
+The published `AQVMT.bin`, `QVMT.bin`, `WQVMT.bin`, `AQVMDbg.exe`, `QVMDbg.exe`, and `WQVMDbg.exe` were rebuilt from Subversion on December 6, 2026, in all four configurations. Release copies are also supplied in `bin` and `bin/x64`. The application template and debug host now include the WebBrowser Script/DOM bindings.
+
+After building the Studio integration tests, run these focused checks from the repository root (adjust the configuration/platform path as needed):
+
+```bat
+tests\RunOnTestDesktop.cmd tests\results\bin\Release\x64\QuadooStudioIntegrationTests.exe --webbrowser-generated-only
+tests\RunOnTestDesktop.cmd tests\results\bin\Release\x64\QuadooStudioIntegrationTests.exe --webbrowser-generated-debug-only
+tests\RunOnTestDesktop.cmd tests\results\bin\Release\x64\QuadooStudioIntegrationTests.exe --legacy-hosts-only
+```
+
+These checks are also part of the default integration suite. The WebBrowser fixtures build an application through Studio or compile its debugger snapshot, temporarily hide the source and form definition, and run the deployed payload. They call a page JavaScript function, write/read a DOM property, and check `DOM.tagName` and `Location`. The debugger check stops in the constructor and at the DOM call, then continues to completion. The legacy-host check verifies breakpoint/continue behavior in both `QVMDbg.exe` and `WQVMDbg.exe`.

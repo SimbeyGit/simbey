@@ -860,6 +860,13 @@ interface __declspec(uuid("D25A0D6A-34B4-48EA-AB90-3C8AB72A0042")) IQuadooTreeVi
 // Canvas coordinates and SIZE/RECT results are physical client pixels.
 // The optional drawing interface is independent from the script VM.
 interface ISequentialStream;
+
+interface __declspec(uuid("2B21A95A-7FB3-4B19-B8DD-3ACBD7B8885E")) IQuadooWebBrowser : IUnknown
+{
+    STDMETHOD(GetLocation)(__out RSTRING* location) = 0;
+    STDMETHOD(Print)(VOID) = 0;
+};
+
 interface __declspec(uuid("D25A0D6A-34B4-48EA-AB90-3C8AB72A0056")) IQuadooCanvas : IUnknown
 {
 	STDMETHOD(Clear)(COLORREF color) = 0;

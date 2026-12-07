@@ -35,5 +35,6 @@
 #define IDI_PALETTE_DATETIMEPICKER   132
 #define IDI_PALETTE_CALENDAR         133
 #define IDI_PALETTE_TRACKBAR         134
+#define IDI_PALETTE_WEBBROWSER       135
 #define IDR_COLOR_PICKER             201
 #define IDI_COLOR_PICKER             202

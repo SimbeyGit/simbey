@@ -681,6 +681,7 @@ Cleanup:
 #include "SourceSyncTests.h"
 #include "SettingsTests.h"
 #include "ApplicationTests.h"
+#include "GeneratedWebBrowserTests.h"
 #include "MenuTests.h"
 #include "ImageListTests.h"
 #include "TreeTests.h"
@@ -784,6 +785,18 @@ int wmain(int count, WCHAR** arguments)
 	{
 		Check(ApplicationBuildAndRun(folder,FALSE,TRUE));
 	}
+	else if(count > 1 && !lstrcmpW(arguments[1], L"--webbrowser-generated-only"))
+	{
+		Check(WebBrowserGeneratedApplication(folder, FALSE));
+	}
+	else if(count > 1 && !lstrcmpW(arguments[1], L"--webbrowser-generated-debug-only"))
+	{
+		Check(WebBrowserGeneratedApplication(folder, TRUE));
+	}
+	else if(count > 1 && !lstrcmpW(arguments[1], L"--legacy-hosts-only"))
+	{
+		Check(PublishedLegacyDebugHosts());
+	}
 	else if(count > 1 && !lstrcmpW(arguments[1],L"--source-only"))
 	{
 		Check(SourceSynchronization(folder));
@@ -810,6 +823,9 @@ int wmain(int count, WCHAR** arguments)
 		Check(SourceSynchronization(folder));
 		Check(ApplicationBuildAndRun(folder));
 		Check(ApplicationBuildAndRun(folder,TRUE));
+		Check(WebBrowserGeneratedApplication(folder, FALSE));
+		Check(WebBrowserGeneratedApplication(folder, TRUE));
+		Check(PublishedLegacyDebugHosts());
 	}
 Cleanup:
 	if(SUCCEEDED(RStrFormatW(&message,L"Studio integration: %u assertions; result 0x%.8x\r\nScratch files: %ls\r\n",g_checks,hr,folder))) Log(message.c_wstr());

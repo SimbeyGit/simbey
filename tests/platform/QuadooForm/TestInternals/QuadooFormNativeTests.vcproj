@@ -65,7 +65,7 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="JSON.lib SimbeyCore.lib comdlg32.lib user32.lib gdi32.lib ole32.lib comctl32.lib"
+				AdditionalDependencies="JSON.lib SimbeyCore.lib comdlg32.lib user32.lib gdi32.lib ole32.lib comctl32.lib oleaut32.lib urlmon.lib uuid.lib shlwapi.lib wininet.lib"
 				LinkIncremental="2"
 				AdditionalLibraryDirectories="..\..\..\..\target\lib\$(ConfigurationName)"
 				GenerateDebugInformation="true"
@@ -141,7 +141,7 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="JSON.lib SimbeyCore.lib comdlg32.lib user32.lib gdi32.lib ole32.lib comctl32.lib"
+				AdditionalDependencies="JSON.lib SimbeyCore.lib comdlg32.lib user32.lib gdi32.lib ole32.lib comctl32.lib oleaut32.lib urlmon.lib uuid.lib shlwapi.lib wininet.lib"
 				LinkIncremental="2"
 				AdditionalLibraryDirectories="..\..\..\..\target\lib\$(ConfigurationName)\x64"
 				GenerateDebugInformation="true"
@@ -218,7 +218,7 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="JSON.lib SimbeyCore.lib comdlg32.lib user32.lib gdi32.lib ole32.lib comctl32.lib"
+				AdditionalDependencies="JSON.lib SimbeyCore.lib comdlg32.lib user32.lib gdi32.lib ole32.lib comctl32.lib oleaut32.lib urlmon.lib uuid.lib shlwapi.lib wininet.lib"
 				LinkIncremental="1"
 				AdditionalLibraryDirectories="..\..\..\..\target\lib\$(ConfigurationName)"
 				GenerateDebugInformation="true"
@@ -297,7 +297,7 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="JSON.lib SimbeyCore.lib comdlg32.lib user32.lib gdi32.lib ole32.lib comctl32.lib"
+				AdditionalDependencies="JSON.lib SimbeyCore.lib comdlg32.lib user32.lib gdi32.lib ole32.lib comctl32.lib oleaut32.lib urlmon.lib uuid.lib shlwapi.lib wininet.lib"
 				LinkIncremental="1"
 				AdditionalLibraryDirectories="..\..\..\..\target\lib\$(ConfigurationName)\x64"
 				GenerateDebugInformation="true"
@@ -755,7 +755,7 @@
 				<Tool
 					Name="VCCustomBuildTool"
 					CommandLine="rc.exe /fo&quot;$(IntDir)\QuadooForm.res&quot; &quot;$(InputPath)&quot;&#x0D;&#x0A;"
-					AdditionalDependencies="..\QuadooForm\Dialogs\ColorPicker.qform.json;..\QuadooForm\PaletteResources.h;..\Icons\Form.ico;..\Icons\Frame.ico;..\Icons\Button.ico;..\Icons\CheckBox.ico;..\Icons\ComboBox.ico;..\Icons\GroupBox.ico;..\Icons\Label.ico;..\Icons\ListBox.ico;..\Icons\Memo.ico;..\Icons\Panel.ico;..\Icons\RadioButton.ico;..\Icons\ScrollingPanel.ico;..\Icons\TabControl.ico;..\Icons\TabPage.ico;..\Icons\TextBox.ico;..\Icons\OpenFile.ico;..\Icons\SaveFile.ico;..\Icons\Timer.ico;..\Icons\Image.ico;..\Icons\ColorSwatch.ico;..\Icons\ColorDialog.ico;..\Icons\ColorPicker.ico;..\Icons\MainMenu.ico;..\Icons\PopupMenu.ico;..\Icons\MenuItem.ico;..\Icons\ImageList.ico;..\Icons\TreeView.ico;..\Icons\ImageButton.ico;..\Icons\ProgressBar.ico;..\..\..\..\platform\QuadooForm\Icons\TrackBar.ico"
+					AdditionalDependencies="..\QuadooForm\Dialogs\ColorPicker.qform.json;..\QuadooForm\PaletteResources.h;..\Icons\Form.ico;..\Icons\Frame.ico;..\Icons\Button.ico;..\Icons\CheckBox.ico;..\Icons\ComboBox.ico;..\Icons\GroupBox.ico;..\Icons\Label.ico;..\Icons\ListBox.ico;..\Icons\Memo.ico;..\Icons\Panel.ico;..\Icons\RadioButton.ico;..\Icons\ScrollingPanel.ico;..\Icons\TabControl.ico;..\Icons\TabPage.ico;..\Icons\TextBox.ico;..\Icons\OpenFile.ico;..\Icons\SaveFile.ico;..\Icons\Timer.ico;..\Icons\Image.ico;..\Icons\ColorSwatch.ico;..\Icons\ColorDialog.ico;..\Icons\ColorPicker.ico;..\Icons\MainMenu.ico;..\Icons\PopupMenu.ico;..\Icons\MenuItem.ico;..\Icons\ImageList.ico;..\Icons\TreeView.ico;..\Icons\ImageButton.ico;..\Icons\ProgressBar.ico;..\..\..\..\platform\QuadooForm\Icons\TrackBar.ico;..\..\..\..\platform\QuadooForm\Icons\WebBrowser.ico"
 					Outputs="$(IntDir)\QuadooForm.res"
 				/>
 			</FileConfiguration>
@@ -765,7 +765,7 @@
 				<Tool
 					Name="VCCustomBuildTool"
 					CommandLine="rc.exe /fo&quot;$(IntDir)\QuadooForm.res&quot; &quot;$(InputPath)&quot;&#x0D;&#x0A;"
-					AdditionalDependencies="..\QuadooForm\Dialogs\ColorPicker.qform.json;..\QuadooForm\PaletteResources.h;..\Icons\Form.ico;..\Icons\Frame.ico;..\Icons\Button.ico;..\Icons\CheckBox.ico;..\Icons\ComboBox.ico;..\Icons\GroupBox.ico;..\Icons\Label.ico;..\Icons\ListBox.ico;..\Icons\Memo.ico;..\Icons\Panel.ico;..\Icons\RadioButton.ico;..\Icons\ScrollingPanel.ico;..\Icons\TabControl.ico;..\Icons\TabPage.ico;..\Icons\TextBox.ico;..\Icons\OpenFile.ico;..\Icons\SaveFile.ico;..\Icons\Timer.ico;..\Icons\Image.ico;..\Icons\ColorSwatch.ico;..\Icons\ColorDialog.ico;..\Icons\ColorPicker.ico;..\Icons\MainMenu.ico;..\Icons\PopupMenu.ico;..\Icons\MenuItem.ico;..\Icons\ImageList.ico;..\Icons\TreeView.ico;..\Icons\ImageButton.ico;..\Icons\ProgressBar.ico;..\..\..\..\platform\QuadooForm\Icons\TrackBar.ico"
+					AdditionalDependencies="..\QuadooForm\Dialogs\ColorPicker.qform.json;..\QuadooForm\PaletteResources.h;..\Icons\Form.ico;..\Icons\Frame.ico;..\Icons\Button.ico;..\Icons\CheckBox.ico;..\Icons\ComboBox.ico;..\Icons\GroupBox.ico;..\Icons\Label.ico;..\Icons\ListBox.ico;..\Icons\Memo.ico;..\Icons\Panel.ico;..\Icons\RadioButton.ico;..\Icons\ScrollingPanel.ico;..\Icons\TabControl.ico;..\Icons\TabPage.ico;..\Icons\TextBox.ico;..\Icons\OpenFile.ico;..\Icons\SaveFile.ico;..\Icons\Timer.ico;..\Icons\Image.ico;..\Icons\ColorSwatch.ico;..\Icons\ColorDialog.ico;..\Icons\ColorPicker.ico;..\Icons\MainMenu.ico;..\Icons\PopupMenu.ico;..\Icons\MenuItem.ico;..\Icons\ImageList.ico;..\Icons\TreeView.ico;..\Icons\ImageButton.ico;..\Icons\ProgressBar.ico;..\..\..\..\platform\QuadooForm\Icons\TrackBar.ico;..\..\..\..\platform\QuadooForm\Icons\WebBrowser.ico"
 					Outputs="$(IntDir)\QuadooForm.res"
 				/>
 			</FileConfiguration>
@@ -775,7 +775,7 @@
 				<Tool
 					Name="VCCustomBuildTool"
 					CommandLine="rc.exe /fo&quot;$(IntDir)\QuadooForm.res&quot; &quot;$(InputPath)&quot;&#x0D;&#x0A;"
-					AdditionalDependencies="..\QuadooForm\Dialogs\ColorPicker.qform.json;..\QuadooForm\PaletteResources.h;..\Icons\Form.ico;..\Icons\Frame.ico;..\Icons\Button.ico;..\Icons\CheckBox.ico;..\Icons\ComboBox.ico;..\Icons\GroupBox.ico;..\Icons\Label.ico;..\Icons\ListBox.ico;..\Icons\Memo.ico;..\Icons\Panel.ico;..\Icons\RadioButton.ico;..\Icons\ScrollingPanel.ico;..\Icons\TabControl.ico;..\Icons\TabPage.ico;..\Icons\TextBox.ico;..\Icons\OpenFile.ico;..\Icons\SaveFile.ico;..\Icons\Timer.ico;..\Icons\Image.ico;..\Icons\ColorSwatch.ico;..\Icons\ColorDialog.ico;..\Icons\ColorPicker.ico;..\Icons\MainMenu.ico;..\Icons\PopupMenu.ico;..\Icons\MenuItem.ico;..\Icons\ImageList.ico;..\Icons\TreeView.ico;..\Icons\ImageButton.ico;..\Icons\ProgressBar.ico;..\..\..\..\platform\QuadooForm\Icons\TrackBar.ico"
+					AdditionalDependencies="..\QuadooForm\Dialogs\ColorPicker.qform.json;..\QuadooForm\PaletteResources.h;..\Icons\Form.ico;..\Icons\Frame.ico;..\Icons\Button.ico;..\Icons\CheckBox.ico;..\Icons\ComboBox.ico;..\Icons\GroupBox.ico;..\Icons\Label.ico;..\Icons\ListBox.ico;..\Icons\Memo.ico;..\Icons\Panel.ico;..\Icons\RadioButton.ico;..\Icons\ScrollingPanel.ico;..\Icons\TabControl.ico;..\Icons\TabPage.ico;..\Icons\TextBox.ico;..\Icons\OpenFile.ico;..\Icons\SaveFile.ico;..\Icons\Timer.ico;..\Icons\Image.ico;..\Icons\ColorSwatch.ico;..\Icons\ColorDialog.ico;..\Icons\ColorPicker.ico;..\Icons\MainMenu.ico;..\Icons\PopupMenu.ico;..\Icons\MenuItem.ico;..\Icons\ImageList.ico;..\Icons\TreeView.ico;..\Icons\ImageButton.ico;..\Icons\ProgressBar.ico;..\..\..\..\platform\QuadooForm\Icons\TrackBar.ico;..\..\..\..\platform\QuadooForm\Icons\WebBrowser.ico"
 					Outputs="$(IntDir)\QuadooForm.res"
 				/>
 			</FileConfiguration>
@@ -785,7 +785,7 @@
 				<Tool
 					Name="VCCustomBuildTool"
 					CommandLine="rc.exe /fo&quot;$(IntDir)\QuadooForm.res&quot; &quot;$(InputPath)&quot;&#x0D;&#x0A;"
-					AdditionalDependencies="..\QuadooForm\Dialogs\ColorPicker.qform.json;..\QuadooForm\PaletteResources.h;..\Icons\Form.ico;..\Icons\Frame.ico;..\Icons\Button.ico;..\Icons\CheckBox.ico;..\Icons\ComboBox.ico;..\Icons\GroupBox.ico;..\Icons\Label.ico;..\Icons\ListBox.ico;..\Icons\Memo.ico;..\Icons\Panel.ico;..\Icons\RadioButton.ico;..\Icons\ScrollingPanel.ico;..\Icons\TabControl.ico;..\Icons\TabPage.ico;..\Icons\TextBox.ico;..\Icons\OpenFile.ico;..\Icons\SaveFile.ico;..\Icons\Timer.ico;..\Icons\Image.ico;..\Icons\ColorSwatch.ico;..\Icons\ColorDialog.ico;..\Icons\ColorPicker.ico;..\Icons\MainMenu.ico;..\Icons\PopupMenu.ico;..\Icons\MenuItem.ico;..\Icons\ImageList.ico;..\Icons\TreeView.ico;..\Icons\ImageButton.ico;..\Icons\ProgressBar.ico;..\..\..\..\platform\QuadooForm\Icons\TrackBar.ico"
+					AdditionalDependencies="..\QuadooForm\Dialogs\ColorPicker.qform.json;..\QuadooForm\PaletteResources.h;..\Icons\Form.ico;..\Icons\Frame.ico;..\Icons\Button.ico;..\Icons\CheckBox.ico;..\Icons\ComboBox.ico;..\Icons\GroupBox.ico;..\Icons\Label.ico;..\Icons\ListBox.ico;..\Icons\Memo.ico;..\Icons\Panel.ico;..\Icons\RadioButton.ico;..\Icons\ScrollingPanel.ico;..\Icons\TabControl.ico;..\Icons\TabPage.ico;..\Icons\TextBox.ico;..\Icons\OpenFile.ico;..\Icons\SaveFile.ico;..\Icons\Timer.ico;..\Icons\Image.ico;..\Icons\ColorSwatch.ico;..\Icons\ColorDialog.ico;..\Icons\ColorPicker.ico;..\Icons\MainMenu.ico;..\Icons\PopupMenu.ico;..\Icons\MenuItem.ico;..\Icons\ImageList.ico;..\Icons\TreeView.ico;..\Icons\ImageButton.ico;..\Icons\ProgressBar.ico;..\..\..\..\platform\QuadooForm\Icons\TrackBar.ico;..\..\..\..\platform\QuadooForm\Icons\WebBrowser.ico"
 					Outputs="$(IntDir)\QuadooForm.res"
 				/>
 			</FileConfiguration>
@@ -830,6 +830,12 @@
 		<File RelativePath="..\..\..\..\platform\QuadooForm\QuadooForm\TrackBar.h" />
 		<File RelativePath="..\..\..\..\platform\QuadooForm\Icons\TrackBar.ico" />
 		<File RelativePath="..\..\..\..\platform\QuadooForm\Icons\TrackBar.png" />
+		<Filter Name="WebBrowser">
+			<File RelativePath="..\..\..\..\platform\QuadooForm\QuadooForm\WebBrowser.cpp" />
+			<File RelativePath="..\..\..\..\platform\QuadooForm\QuadooForm\WebBrowserPage.cpp" />
+			<File RelativePath="..\..\..\..\platform\QuadooUI\QuadooUI\DocObjHost.cpp" />
+			<File RelativePath="..\..\..\..\platform\QuadooForm\Icons\WebBrowser.ico" />
+		</Filter>
 	</Files>
 	<Globals>
 	</Globals>

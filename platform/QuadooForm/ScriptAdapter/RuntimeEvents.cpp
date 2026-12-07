@@ -1,6 +1,7 @@
 #include "RuntimeObjects.h"
 #include "TreeObjects.h"
 #include "ListViewObjects.h"
+#include "..\..\..\tests\platform\QuadooScript\TestSupport\QVM\QVMWrapperAPI.h"
 #include "Library\Core\StringCore.h"
 
 using namespace AQVM;
@@ -134,7 +135,21 @@ public:
 				if(object)
 				{
 					Check(m_args->GetSender(&sender));
-					Check(WrapValueObject(object,sender,m_link,result));
+					CRString event;
+					TStackRef<IQuadooWebBrowser> browser;
+					Check(m_args->GetEventName(&event));
+					if(event == RSTRING_CAST(L"OnSubmit") && CRString(name) == RSTRING_CAST(L"Form") &&
+						SUCCEEDED(sender->QueryInterface(&browser)))
+					{
+						TStackRef<IDispatch> dispatch;
+						Check(object.QueryInterface(&dispatch));
+						Check(QVMWrapDispatchObject(dispatch, &result->pObject));
+						result->eType = QuadooVM::Object;
+					}
+					else
+					{
+						Check(WrapValueObject(object,sender,m_link,result));
+					}
 				}
 			}
 			break;
@@ -334,12 +349,15 @@ HRESULT CFormInstance::Initialize(IJSONObject* unit, IJSONObject* definition)
 	CRString kind, interfaceName;
 	TStackRef<IJSONObject> events;
 	TStackRef<IJSONValue> value;
+
 	m_link.Attach(__new CInstanceLink);
 	CheckAlloc(m_link);
 	m_link->instance = this;
+
 	Check(StringField(unit,L"kind",&kind));
 	Check(StringField(unit,L"eventsInterface",&interfaceName));
 	Check(m_script->GetInterface(interfaceName,&m_methods));
+
 	if(kind == RSTRING_CAST(L"form"))
 	{
 		m_root = __new CFormObject(m_link);
@@ -349,6 +367,7 @@ HRESULT CFormInstance::Initialize(IJSONObject* unit, IJSONObject* definition)
 		m_root = __new CFrameObject(m_link);
 	}
 	CheckAlloc(m_root);
+
 	if(definition->HasField(RSTRING_CAST(L"events")))
 	{
 		Check(definition->FindNonNullValueW(L"events",&value));
@@ -366,6 +385,7 @@ HRESULT CFormInstance::Initialize(IJSONObject* unit, IJSONObject* definition)
 		Check(definition->AddValueW(L"events",value));
 	}
 	Check(PutString(events,L"OnDestroy",RSTRING_CAST(DestroyBinding)));
+
 Cleanup:
 	return hr;
 }

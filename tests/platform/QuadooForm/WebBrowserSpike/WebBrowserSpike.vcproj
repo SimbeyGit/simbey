@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="Windows-1252"?>
+<VisualStudioProject ProjectType="Visual C++" Version="9.00" Name="WebBrowserSpike" ProjectGUID="{C25C6637-5E6E-43F9-83F4-A64C92B5D9E1}" RootNamespace="WebBrowserSpike" Keyword="MakeFileProj">
+	<Platforms>
+		<Platform Name="Win32" />
+		<Platform Name="x64" />
+	</Platforms>
+	<Configurations>
+		<Configuration Name="Release|Win32" OutputDirectory="..\..\..\results\WebBrowserSpike" IntermediateDirectory="..\..\..\results\build\WebBrowserSpike\Win32" ConfigurationType="0">
+			<Tool Name="VCNMakeTool" BuildCommandLine="call &quot;$(ProjectDir)build.cmd&quot;" ReBuildCommandLine="call &quot;$(ProjectDir)build.cmd&quot;" CleanCommandLine="" Output="$(OutDir)\WebBrowserSpike.exe" />
+		</Configuration>
+		<Configuration Name="Release|x64" OutputDirectory="..\..\..\results\WebBrowserSpike\x64" IntermediateDirectory="..\..\..\results\build\WebBrowserSpike\x64" ConfigurationType="0">
+			<Tool Name="VCNMakeTool" BuildCommandLine="call &quot;$(ProjectDir)build.cmd&quot; x64" ReBuildCommandLine="call &quot;$(ProjectDir)build.cmd&quot; x64" CleanCommandLine="" Output="$(OutDir)\WebBrowserSpike.exe" />
+		</Configuration>
+	</Configurations>
+	<Files>
+		<File RelativePath="Probe.cpp" />
+		<File RelativePath="Interaction.h" />
+		<File RelativePath="ControlTests.h" />
+		<File RelativePath="build.cmd" />
+		<File RelativePath="test-certificate.ps1" />
+		<File RelativePath="README.md" />
+	</Files>
+	<Globals />
+</VisualStudioProject>

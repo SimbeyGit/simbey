@@ -1,4 +1,5 @@
 #include "Runtime.h"
+#include "WebBrowserAutomation.h"
 
 namespace QF
 {
@@ -212,24 +213,39 @@ HRESULT WINAPI QuadooCreateControl(IQuadooConstructionContext* context, IQuadooC
 	TArray<IQuadooControl*> previous;
 	QuadooForm::ContextMode mode;
 	BOOL updateStarted = FALSE;
-	CheckIf(!result, E_POINTER); *result = NULL; CheckIf(!context || !definition, E_INVALIDARG);
+
+	CheckIf(!result, E_POINTER);
+	*result = NULL;
+	CheckIf(!context || !definition, E_INVALIDARG);
 	Check(context->GetMode(&mode));
+
 	if(parent)
 	{
 		UINT count; Check(parent->GetChildCount(&count));
 		for(UINT n = 0; n < count; n++)
-		{ TStackRef<IQuadooControl> child; Check(parent->GetChild(n, &child)); Check(previous.Append(child)); child.Detach(); }
+		{
+			TStackRef<IQuadooControl> child;
+			Check(parent->GetChild(n, &child));
+			Check(previous.Append(child));
+			child.Detach();
+		}
 		Check(parent->BeginUpdate()); updateStarted = TRUE;
 	}
+
 	Check(QF::BuildDefinition(context, parent, definition, RSTRING_CAST(L"$"), 0, &root));
 	Check(QF::ValidateMenuGraph(root));
 	Check(QF::Collect(root, items, 0));
 	for(sysint n = 0; n < items.Length(); n++)
 	{
-		participant.Release(); Check(items[n]->QueryInterface(__uuidof(IQuadooConstructionParticipant), reinterpret_cast<PVOID*>(&participant)));
+		participant.Release();
+		Check(items[n]->QueryInterface(__uuidof(IQuadooConstructionParticipant), reinterpret_cast<PVOID*>(&participant)));
 		Check(participant->BindEvents(context));
 	}
-	if(SUCCEEDED(root->QueryInterface(__uuidof(IQuadooControlContainer), reinterpret_cast<PVOID*>(&container)))) { Check(container->UpdateLayout()); }
+	if(SUCCEEDED(root->QueryInterface(__uuidof(IQuadooControlContainer), reinterpret_cast<PVOID*>(&container))))
+	{
+		Check(container->UpdateLayout());
+	}
+
 	{
 		TStackRef<IQuadooFormMenu> menus;
 		Check(QF::QueryOptional(root,&menus));
@@ -238,8 +254,12 @@ HRESULT WINAPI QuadooCreateControl(IQuadooConstructionContext* context, IQuadooC
 			Check(menus->RefreshMenu());
 		}
 	}
+
 	Check(context->GetBinder(&binder));
-	if(binder && mode == QuadooForm::Runtime) { Check(binder->PostBind(root)); }
+	if(binder && mode == QuadooForm::Runtime)
+	{
+		Check(binder->PostBind(root));
+	}
 	for(sysint n = items.Length(); n > 0; n--)
 	{
 		participant.Release(); Check(items[n - 1]->QueryInterface(__uuidof(IQuadooConstructionParticipant), reinterpret_cast<PVOID*>(&participant)));
@@ -250,8 +270,26 @@ HRESULT WINAPI QuadooCreateControl(IQuadooConstructionContext* context, IQuadooC
 		participant.Release(); Check(items[n]->QueryInterface(__uuidof(IQuadooConstructionParticipant), reinterpret_cast<PVOID*>(&participant)));
 		Check(participant->ActivateControl());
 	}
-	if(parent) { updateStarted = FALSE; Check(parent->EndUpdate()); }
-	*result = root.Detach(); hr = S_OK;
+	if(parent)
+	{
+		updateStarted = FALSE;
+		Check(parent->EndUpdate());
+	}
+	if(mode == QuadooForm::Runtime)
+	{
+		for(sysint n = 0; n < items.Length(); n++)
+		{
+			TStackRef<IQuadooMSHTMLBrowser> browser;
+			Check(QF::QueryOptional(items[n], &browser));
+			if(browser)
+			{
+				Check(browser->StartInitialLoad());
+			}
+		}
+	}
+	*result = root.Detach();
+	hr = S_OK;
+
 Cleanup:
 	if(FAILED(hr))
 	{

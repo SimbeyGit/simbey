@@ -136,7 +136,7 @@ static HRESULT DesignerCapabilities()
 	Check(QuadooGetControlRegistry(&registry));
 	Check(registry->QueryInterface(__uuidof(IQuadooFactoryCatalog),reinterpret_cast<PVOID*>(&catalog)));
 	Check(catalog->GetFactoryCount(&count));
-	REQUIRE(count == 25);
+	REQUIRE(count == 27);
 	for(UINT n = 0; n < count; n++) { TStackRef<IQuadooControlFactory> item; TStackRef<IQuadooDesignFactory> placement; Check(catalog->GetFactory(n,&item)); Check(item->QueryInterface(__uuidof(IQuadooDesignFactory),reinterpret_cast<PVOID*>(&placement))); Check(placement->CanCreate(NULL,&allowed)); }
 	REQUIRE(catalog->GetFactory(count,&factory) == HRESULT_FROM_WIN32(ERROR_INVALID_INDEX) && !factory);
 	Check(Parse(L"{\"type\":\"Form\",\"name\":\"Caps\",\"children\":[{\"type\":\"ComboBox\",\"name\":\"combo\"}]}",&definition)); Check(QuadooCreateForm(NULL,NULL,definition,&form)); Check(form->FindControl(RSTRING_CAST(L"combo"),&combo));

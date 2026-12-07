@@ -199,6 +199,7 @@ Cleanup:
 #include "SpriteTests.h"
 #include "SoundTests.h"
 #include "DateTimePickerTests.h"
+#include "WebBrowserTests.h"
 #include "ComponentAdapterTests.h"
 
 static HRESULT TestRuntime(HINSTANCE module, PCWSTR scriptPath, UINT scenario = 0, BOOL treeOnly = FALSE, BOOL canvasOnly = FALSE)
@@ -847,6 +848,10 @@ INT wmain(INT count, WCHAR** arguments)
 	else if(count == 2 && !lstrcmpW(arguments[1],L"--datetime-picker-only"))
 	{
 		hr = DateTimePickerScriptTests();
+	}
+	else if(count == 2 && !lstrcmpW(arguments[1],L"--webbrowser-only"))
+	{
+		hr = WebBrowserScriptTests();
 	}
 	else if(count == 3 && (!lstrcmpW(arguments[1],L"--canvas-only") || !lstrcmpW(arguments[1],L"--sprite-only")))
 	{

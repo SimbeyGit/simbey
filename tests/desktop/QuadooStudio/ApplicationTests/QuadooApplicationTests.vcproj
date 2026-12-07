@@ -874,6 +874,10 @@
 			</File>
 		</Filter>
 		<File RelativePath=".\ComponentAdapterTests.h" />
+		<Filter Name="WebBrowser">
+			<File RelativePath="WebBrowserTests.h" />
+			<File RelativePath="..\..\..\platform\QuadooScript\TestSupport\QVM\QVMWrapperAPI.h" />
+		</Filter>
 	</Files>
 	<Globals>
 	</Globals>
